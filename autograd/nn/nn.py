@@ -69,6 +69,8 @@ class Sequential(Module):
         for layer in self._modules.values():
             x = layer(x)
         return x
+    
+# layers
 
 class Linear(Module):
     """
@@ -170,15 +172,26 @@ class LayerNorm(Module):
         out_tensor._backward = _backward
         return out_tensor
     
+
+# Activation functions
 class ReLU(Module):
     def __init__(self):
         super().__init__()
     def forward(self, x: Tensor) -> Tensor:
         return activations.relu(x)
     
+def Sigmoid(Module):
+    def __init__(self):
+        super().__init__()
+    def forward(self, x: Tensor) -> Tensor:
+        return activations.sigmoid(x)
+
 class Softmax(Module):
     def __init__(self):
         super().__init__()
     def forward(self, x: Tensor) -> Tensor:
         return activations.softmax(x)
     
+# 
+    
+

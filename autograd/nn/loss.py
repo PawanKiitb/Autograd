@@ -48,3 +48,21 @@ def CrossEntropy(logits: Tensor, target) -> Tensor:
 
     loss = -(target_one_hot * log_probs).sum(axis=1).mean()
     return loss
+
+def NLLLoss(log_probs: Tensor, target) -> Tensor:
+    """
+    Negative log-likelihood loss for multi-class classification.
+    log_probs: (N, C) Tensor of log-probabilities (e.g., from log-softmax)
+    target: (N,) numpy int64 array of class indices
+    """
+    N, C = log_probs.shape
+    if target.shape[0] != N:
+        raise ValueError("target must have shape (N,)")
+
+    # one-hot encoding of targets
+    target_one_hot = np.zeros((N, C), dtype=np.float32)
+    target_one_hot[np.arange(N), target] = 1.0
+    target_one_hot = Tensor(target_one_hot, requires_grad=False)
+
+    loss = -(target_one_hot * log_probs).sum(axis=1).mean()
+    return loss
