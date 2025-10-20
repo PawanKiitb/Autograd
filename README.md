@@ -1,5 +1,7 @@
 # Autograd
 
+![Python](https://img.shields.io/badge/language-Python-blue.svg) ![Repo Size](https://img.shields.io/github/repo-size/PawanKiitb/mini-gpt) ![Last Commit](https://img.shields.io/github/last-commit/PawanKiitb/mini-gpt)
+
 A custom autograd engine, implememnted from scratch by constructing a small wrapper around NumPy arrays. It provides a robust way of calculating of gradients for deep learning models.
 
 ## Directory Structure
